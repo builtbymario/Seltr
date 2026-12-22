@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Seltr — Llena tu calendario. Automáticamente.</title>
+<title>Seltr — ¿Qué consultas de ayer siguen sin respuesta?</title>
 <!-- Professional AI Agency Typography: Outfit for headings, Inter for body -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,20 +105,6 @@ nav.scrolled { padding: 15px 0; background: rgba(246, 247, 249, 0.85); backdrop-
 .hero h1 em { font-style: normal; color: var(--brand-green); }
 .hero p { font-size: 1.35rem; color: var(--text-muted); line-height: 1.6; max-width: 650px; margin: 0 auto 50px; }
 .hero-actions { display: flex; justify-content: center; gap: 20px; }
-
-/* Dashboard UI Mockup - Extreme 3D */
-.hero-ui { margin-top: 100px; max-width: 1000px; margin-inline: auto; perspective: 1500px; }
-.dashboard-card { padding: 40px; display: flex; flex-direction: column; gap: 20px; border-radius: 32px; }
-.db-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 20px; }
-.db-title { font-family: var(--font-heading); font-weight: 600; font-size: 1.2rem; }
-.db-status { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--brand-green); background: var(--brand-bg); padding: 6px 14px; border-radius: 100px; font-weight: 600; }
-.db-status .dot { width: 8px; height: 8px; background: var(--brand-green); border-radius: 50%; animation: pulse 2s infinite; }
-.db-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.metric-box { background: rgba(255,255,255,0.8); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,1); box-shadow: 0 15px 35px rgba(0,0,0,0.03); }
-.metric-label { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; margin-bottom: 12px; }
-.metric-value { font-family: var(--font-heading); font-weight: 700; font-size: 3rem; color: var(--text-main); line-height: 1; letter-spacing: -1px; }
-
-@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
 
 /* Section Base */
 .section { padding: 150px 0; }
@@ -230,21 +216,6 @@ nav.scrolled { padding: 15px 0; background: rgba(246, 247, 249, 0.85); backdrop-
 .step-content h4 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 15px; font-weight: 600; letter-spacing: -0.5px; }
 .step-content p { color: var(--text-muted); line-height: 1.6; font-size: 1.15rem; }
 
-/* Pricing */
-.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto; perspective: 1500px; }
-.price-card { padding: 50px 40px; display: flex; flex-direction: column; }
-.price-card.featured { background: var(--text-main); color: var(--white); box-shadow: 0 50px 100px rgba(0,0,0,0.2); border: none; position: relative; }
-.price-card.featured::before { content: 'MÁS POPULAR'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%) translateZ(40px); background: var(--brand-green); color: var(--white); font-size: 0.75rem; padding: 8px 16px; border-radius: 100px; font-weight: 700; letter-spacing: 1px; }
-.price-card.featured .price-name, .price-card.featured .price-amount, .price-card.featured .price-amount span, .price-card.featured p, .price-card.featured li { color: var(--white); }
-.price-card.featured li { border-bottom-color: rgba(255,255,255,0.1); }
-.price-card.featured .btn { background: var(--white); color: var(--text-main); }
-.price-name { font-family: var(--font-heading); font-size: 1.3rem; font-weight: 600; margin-bottom: 20px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-.price-amount { font-family: var(--font-heading); font-size: 4.5rem; color: var(--text-main); margin-bottom: 25px; line-height: 1; font-weight: 700; letter-spacing: -2px; }
-.price-amount span { font-family: var(--font-sans); font-size: 1.2rem; color: var(--text-muted); font-weight: 500; letter-spacing: 0; }
-.price-features { margin: 30px 0 40px; flex-grow: 1; list-style: none; }
-.price-features li { padding: 15px 0; border-bottom: 1px solid rgba(0,0,0,0.05); color: var(--text-muted); display: flex; gap: 15px; align-items: center; font-size: 1.05rem; font-weight: 500; }
-.price-features li svg { color: var(--brand-light); width: 22px; height: 22px; flex-shrink: 0; }
-
 /* Final CTA */
 .cta-section { padding: 150px 0; margin-bottom: 60px; perspective: 1500px; }
 .cta-box { background: var(--text-main); border-radius: 40px; padding: 100px 40px; text-align: center; color: var(--white); position: relative; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,0.2); }
@@ -263,12 +234,18 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
 @media (max-width: 1000px) {
   .bento-row { grid-template-columns: 1fr; padding: 40px; text-align: center; }
   .bento-row:nth-child(even) .bento-text-side { order: -1; }
-  .pricing-grid { grid-template-columns: 1fr; }
-  .db-metrics { grid-template-columns: 1fr; }
   .step-card { flex-direction: column; text-align: center; gap: 20px; }
   .nav-links { display: none; }
   .hero-actions { flex-direction: column; }
   .btn { width: 100%; }
+}
+
+/* Titulares en móvil */
+@media (max-width: 480px) {
+  .hero h1 { font-size: clamp(2.25rem, 12vw, 3.5rem); letter-spacing: -1px; }
+  .section-title, .cta-box h2 { font-size: clamp(2.1rem, 10.5vw, 3rem); }
+  .bento-text-side { padding: 20px 0; }
+  .bento-text-side h3 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
 }
 
 /* Flawless Scroll Reveal */
@@ -292,8 +269,7 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
       <a href="#problem">Problema</a>
       <a href="#services">Servicios</a>
       <a href="#how">Cómo funciona</a>
-      <a href="#pricing">Precios</a>
-      <a href="https://www.cal.eu/mescu/strategy" target="_blank" class="btn-nav">Reservar Demo</a>
+      <a href="mailto:mario@seltr.es" class="btn-nav">Escríbenos</a>
     </div>
   </div>
 </nav>
@@ -302,35 +278,11 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
   <div class="container">
     <div class="hero-content reveal">
       <div class="hero-eyebrow">Para Clínicas que Quieren Crecer</div>
-      <h1>Llena tu calendario.<br><em>Automáticamente.</em></h1>
-      <p>Reactiva pacientes antiguos, da seguimiento instantáneo a nuevos clientes y opera 24/7. Más ingresos. Cero trabajo extra para tu equipo.</p>
+      <h1>¿Qué consultas de ayer <em>siguen sin respuesta?</em></h1>
+      <p>Ayudamos a clínicas a no perder a quien pregunta y no reserva.</p>
       <div class="hero-actions">
-        <a href="https://www.cal.eu/mescu/strategy" target="_blank" class="btn btn-primary">Auditoría Gratuita</a>
+        <a href="mailto:mario@seltr.es" class="btn btn-primary">Escríbenos</a>
         <a href="#services" class="btn btn-secondary">Ver Sistema</a>
-      </div>
-    </div>
-    
-    <!-- Extreme 3D Dashboard Card -->
-    <div class="hero-ui reveal" style="transition-delay: 0.2s;">
-      <div class="dashboard-card glass-card tilt-card" data-tilt data-tilt-max="15" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5" data-tilt-perspective="1000">
-        <div class="db-header pop-out-extreme">
-          <div class="db-title">Desempeño Mensual</div>
-          <div class="db-status"><span class="dot"></span> Sistema Operativo</div>
-        </div>
-        <div class="db-metrics pop-out">
-          <div class="metric-box pop-out">
-            <div class="metric-label">Pacientes Reactivados</div>
-            <div class="metric-value counter" data-target="23">0</div>
-          </div>
-          <div class="metric-box pop-out">
-            <div class="metric-label">Citas Reservadas</div>
-            <div class="metric-value counter" data-target="47">0</div>
-          </div>
-          <div class="metric-box pop-out">
-            <div class="metric-label">Ingresos Generados</div>
-            <div class="metric-value">€<span class="counter" data-target="8400">0</span></div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -363,7 +315,7 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
             <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-24a9 9 0 110 18 9 9 0 010-18z"></path></svg>
           </div>
           <h3 class="pop-out">Recepcionista de IA 24/7</h3>
-          <p class="pop-out">Duerme tranquilo mientras nuestra IA ultra realista responde llamadas al instante, califica prospectos y reserva citas directamente en tu calendario. Indistinguible de un humano real.</p>
+          <p class="pop-out">Duerme tranquilo mientras nuestra IA ultra realista responde llamadas al instante, califica prospectos y reserva citas directamente en tu calendario.</p>
         </div>
         
         <div class="voice-mock-container pop-out-extreme">
@@ -432,7 +384,7 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
   <div class="container">
     <div class="section-header reveal">
       <div class="section-eyebrow">El Proceso</div>
-      <h2 class="section-title">Listo en una semana.<br><em>Resultados desde el día 1.</em></h2>
+      <h2 class="section-title">Listo en una semana.</h2>
       <p class="section-subtitle">Sin habilidades técnicas requeridas. Sin interrumpir el flujo de trabajo de tu clínica. Nosotros manejamos todo el despliegue.</p>
     </div>
     
@@ -441,7 +393,7 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
         <div class="step-number pop-out">1</div>
         <div class="step-content pop-out">
           <h4>Auditoría Estratégica</h4>
-          <p>Tenemos una llamada de 30 minutos para entender profundamente tus servicios, precios y voz de marca. Conectamos de forma segura nuestro sistema a tu calendario y CRM.</p>
+          <p>Tenemos una llamada para entender profundamente tus servicios, precios y voz de marca. Conectamos de forma segura nuestro sistema a tu calendario y CRM.</p>
         </div>
       </div>
       <div class="step-card glass-card reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
@@ -462,71 +414,14 @@ footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: va
   </div>
 </section>
 
-<section class="section" id="pricing">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-eyebrow">Planes de Inversión</div>
-      <h2 class="section-title">Retorno sobre la Inversión<br><em>Garantizado.</em></h2>
-      <p class="section-subtitle">El sistema se paga a sí mismo con el primer o segundo paciente nuevo del mes. Sin contratos de larga duración. Total claridad.</p>
-    </div>
-    
-    <div class="pricing-grid">
-      <div class="price-card glass-card reveal tilt-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.4">
-        <div class="pop-out" style="display: flex; flex-direction: column; height: 100%;">
-          <div class="price-name">Plan Reactivación</div>
-          <div class="price-amount">€297<span>/mes</span></div>
-          <p style="color:var(--text-muted); font-size: 1rem;">Ideal para clínicas con bases de datos antiguas e inactivas.</p>
-          <ul class="price-features">
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Contacto con pacientes antiguos</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Campañas SMS personalizadas</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Integración con calendario</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Reportes semanales</li>
-          </ul>
-          <a href="https://www.cal.eu/mescu/strategy" class="btn btn-secondary" style="width:100%;">Reservar Auditoría Gratuita</a>
-        </div>
-      </div>
-      
-      <div class="price-card glass-card featured reveal tilt-card" data-tilt data-tilt-max="12" data-tilt-glare data-tilt-max-glare="0.5">
-        <div class="pop-out" style="display: flex; flex-direction: column; height: 100%;">
-          <div class="price-name" style="color:var(--brand-light)">Motor de Crecimiento</div>
-          <div class="price-amount">€497<span>/mes</span></div>
-          <p style="font-size: 1rem;">El mejor balance. Reactiva los antiguos y nunca pierdas un nuevo cliente.</p>
-          <ul class="price-features">
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <b>Todo del Plan Reactivación</b></li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Seguimiento Automático de IA</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Manejo de objeciones 24/7</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Reservas inteligentes</li>
-          </ul>
-          <a href="https://www.cal.eu/mescu/strategy" class="btn btn-primary" style="width:100%;">Reservar Auditoría Gratuita</a>
-        </div>
-      </div>
-      
-      <div class="price-card glass-card reveal tilt-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.4">
-        <div class="pop-out" style="display: flex; flex-direction: column; height: 100%;">
-          <div class="price-name">Automatización Total</div>
-          <div class="price-amount">€797<span>/mes</span></div>
-          <p style="color:var(--text-muted); font-size: 1rem;">Reemplaza completamente el trabajo de una recepcionista comercial.</p>
-          <ul class="price-features">
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> <b>Todo del Motor de Crecimiento</b></li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Recepción IA 24/7 Completa</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> IA de SMS y Voz</li>
-            <li><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Soporte prioritario 1-a-1</li>
-          </ul>
-          <a href="https://www.cal.eu/mescu/strategy" class="btn btn-secondary" style="width:100%;">Reservar Auditoría Gratuita</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="cta-section">
   <div class="container">
     <div class="cta-box reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.3">
       <div class="pop-out">
         <h2>¿Cuántas citas están escondidas<br>en tu base de datos?</h2>
-        <p>Vamos a reactivar tu clínica y llenar tu calendario. Reserva una auditoría gratuita de 15 minutos y te mostraremos exactamente cuántos ingresos te estás perdiendo.</p>
-        <a href="https://www.cal.eu/mescu/strategy" target="_blank" class="btn-white">Reservar Auditoría Gratuita</a>
-        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 24px; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">15 min · Sin compromiso · Análisis gratuito</p>
+        <p>Vamos a reactivar tu clínica y llenar tu calendario. Reserva una auditoría gratuita y te mostraremos exactamente cuántos ingresos te estás perdiendo.</p>
+        <a href="mailto:mario@seltr.es" class="btn-white">Escríbenos</a>
+        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 24px; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Sin compromiso · Análisis gratuito</p>
       </div>
     </div>
   </div>
@@ -568,34 +463,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll('.reveal:not(.hero .reveal)').forEach(el => {
     revealObserver.observe(el);
   });
-
-  // Animated Counters
-  const counters = document.querySelectorAll('.counter');
-  const counterObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const target = +el.getAttribute('data-target');
-        let count = 0;
-        const speed = 2000; 
-        const inc = target / (speed / 16); 
-        
-        const updateCount = () => {
-          count += inc;
-          if (count < target) {
-            el.innerText = Math.ceil(count).toLocaleString('en-US');
-            requestAnimationFrame(updateCount);
-          } else {
-            el.innerText = target.toLocaleString('en-US');
-          }
-        };
-        updateCount();
-        observer.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  
-  counters.forEach(counter => counterObserver.observe(counter));
 });
 </script>
 </body>
