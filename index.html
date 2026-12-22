@@ -4,466 +4,356 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Seltr — ¿Qué consultas de ayer siguen sin respuesta?</title>
-<!-- Professional AI Agency Typography: Outfit for headings, Inter for body -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Vanilla Tilt for flawless 60fps 3D effects -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<meta name="description" content="Ayudamos a clínicas a no perder a quien pregunta y no reserva.">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231b3d2f' d='M21 2h4a1 1 0 0 1 1 1v18a9 9 0 0 1-9 9H7a1 1 0 0 1-1-1V11a9 9 0 0 1 9-9z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-/* 
-  ULTRA-PREMIUM SAAS THEME 
-  Deep 3D Parallax & Extreme Professionalism
-*/
+@font-face { font-family: 'Bricolage'; src: url('assets/fonts/bricolage-grotesque.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('assets/fonts/figtree.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: 'Montserrat'; src: url('assets/fonts/montserrat-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+
 :root {
-  --bg-color: #f6f7f9;
-  --text-main: #09090b;
-  --text-muted: #52525b;
-  --brand-green: #064e3b; 
-  --brand-light: #10b981;
-  --brand-bg: #ecfdf5;
-  --wa-bg: #dcf8c6;
-  --white: #ffffff;
-  
-  --font-sans: 'Inter', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --pine: #0f3b2e;
+  --pine-deep: #0a2b21;
+  --ink: #12261f;
+  --soft: #4b5f57;
+  --mist: #edf3f0;
+  --line: #d9e4de;
+  --white: #fff;
+  --mint: #9be8c4;      /* respondido */
+  --amber: #ffbe3d;     /* sin respuesta */
+  --amber-bg: #fff0cc;
+  --amber-ink: #6b4500;
+
+  --display: 'Bricolage', 'Segoe UI', sans-serif;
+  --body: 'Figtree', 'Segoe UI', sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
-  background: var(--bg-color); 
-  color: var(--text-main); 
-  font-family: var(--font-sans); 
-  -webkit-font-smoothing: antialiased; 
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden; 
-}
-::selection { background: var(--brand-green); color: var(--white); }
-a { text-decoration: none; color: inherit; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+::selection { background: var(--mint); color: var(--pine-deep); }
 
-/* Subtle Premium Background */
-.bg-mesh {
-  position: fixed; inset: 0; z-index: -2;
-  background-image: 
-    radial-gradient(circle at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
-    radial-gradient(circle at 0% 100%, rgba(6, 78, 59, 0.05) 0px, transparent 50%);
-  pointer-events: none;
-}
+h1, h2, h3, h4 { font-family: var(--display); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+h2 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 3.75rem); font-weight: 700; }
+h3 { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.5rem); font-weight: 650; }
+h4 { font-size: 1.375rem; font-weight: 650; line-height: 1.2; }
+p { text-wrap: pretty; }
 
-/* Floating 3D Geometric Background Elements */
-.bg-3d-shapes { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; perspective: 1000px; }
-.shape { position: absolute; background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(6,78,59,0.2)); backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.4); box-shadow: 0 20px 40px rgba(0,0,0,0.05); animation: float-shape 20s infinite ease-in-out; }
-.shape-1 { width: 300px; height: 300px; border-radius: 40px; top: -50px; right: -100px; transform: rotate(45deg); animation-delay: 0s; }
-.shape-2 { width: 200px; height: 200px; border-radius: 50%; bottom: 100px; left: -50px; animation-delay: -5s; }
-.shape-3 { width: 150px; height: 150px; border-radius: 30px; top: 40%; left: 80%; transform: rotate(-25deg); animation-delay: -10s; }
-@keyframes float-shape { 0% { transform: translateY(0) rotate(0deg) translateZ(0); } 100% { transform: translateY(-100px) rotate(45deg) translateZ(-100px); } }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
 
-.container { width: min(1200px, 90vw); margin: 0 auto; position: relative; z-index: 10; }
+/* Cabecera */
+header { position: sticky; top: 0; z-index: 20; background: var(--pine); color: var(--white); border-bottom: 1px solid rgba(255,255,255,0.09); }
+.bar { display: flex; justify-content: space-between; align-items: center; min-height: 76px; gap: 16px; }
+.logo { display: inline-flex; align-items: center; gap: 11px; font: 800 1.75rem/1 'Montserrat', var(--body); letter-spacing: -0.5px; }
+.mark { width: 11px; height: 32px; background: var(--mint); border-radius: 13px 2px 13px 2px; }
+nav { display: flex; align-items: center; gap: 32px; font-weight: 500; }
+nav .text-link { opacity: 0.8; transition: opacity 0.2s; }
+nav .text-link:hover { opacity: 1; }
 
-/* Premium Nav */
-nav { position: fixed; top: 0; width: 100%; padding: 25px 0; z-index: 100; transition: all 0.4s ease; border-bottom: 1px solid transparent; }
-nav.scrolled { padding: 15px 0; background: rgba(246, 247, 249, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.03); box-shadow: 0 10px 40px rgba(0,0,0,0.05); }
-.nav-inner { display: flex; justify-content: space-between; align-items: center; }
-.logo { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 14px; letter-spacing: -0.5px; }
-.logo .mark { width: 14px; height: 44px; background: #1b3d2f; border-radius: 16px 2px 16px 2px; }
-.nav-links { display: flex; gap: 35px; align-items: center; font-weight: 500; font-size: 0.95rem; }
-.btn-nav { font-family: var(--font-heading); background: var(--text-main); color: var(--white); padding: 12px 28px; border-radius: 100px; transition: all 0.3s; font-weight: 600; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
-.btn-nav:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); background: #000; }
+/* Botones */
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 54px; padding: 0 28px; border: 2px solid transparent; border-radius: 16px 4px 16px 4px; font: 700 1.0625rem var(--body); cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.btn-light { background: var(--mint); color: var(--pine-deep); }
+.btn-light:hover { background: var(--white); }
+.btn-ghost { border-color: rgba(255,255,255,0.3); color: var(--white); background: transparent; }
+.btn-ghost:hover { border-color: var(--white); }
+.btn-small { min-height: 42px; padding: 0 18px; font-size: 0.9375rem; }
 
-/* Buttons */
-.btn { font-family: var(--font-heading); display: inline-flex; justify-content: center; align-items: center; padding: 18px 40px; border-radius: 100px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s; border: none; cursor: pointer; }
-.btn-primary { background: var(--text-main); color: var(--white); box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
-.btn-primary:hover { transform: translateY(-4px); box-shadow: 0 25px 50px rgba(0,0,0,0.25); background: #000; }
-.btn-secondary { background: var(--white); color: var(--text-main); box-shadow: 0 10px 20px rgba(0,0,0,0.03), inset 0 0 0 1px rgba(0,0,0,0.08); }
-.btn-secondary:hover { color: var(--brand-green); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.08), inset 0 0 0 1px var(--brand-green); }
+/* Portada */
+.hero { background: var(--pine); color: var(--white); padding: clamp(40px, 6vw, 80px) 0 clamp(64px, 8vw, 104px); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+.hero h1 { font-size: clamp(2.625rem, 0.9rem + 5.4vw, 5.25rem); font-weight: 750; line-height: 0.98; letter-spacing: -0.035em; }
+.hero p.sub { font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); color: #cfe0d8; max-width: 30ch; margin: 28px 0 36px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-/* Glass Cards & 3D Environment */
-.glass-card {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  border: 1px solid rgba(255, 255, 255, 1);
-  box-shadow: 
-    0 40px 80px rgba(0,0,0,0.04),
-    0 2px 6px rgba(0,0,0,0.02),
-    inset 0 1px 0 rgba(255,255,255,1);
-  border-radius: 32px;
-}
+/* Bandeja de ejemplo */
+.inbox { background: var(--white); color: var(--ink); border-radius: 36px 8px 36px 8px; padding: 10px; box-shadow: 0 32px 64px -24px rgba(0,0,0,0.5); }
+.inbox-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 14px 16px; border-bottom: 1px solid var(--line); }
+.inbox-head strong { font: 700 1.375rem var(--display); letter-spacing: -0.02em; }
+.count { font-size: 0.875rem; font-weight: 700; padding: 5px 12px; border-radius: 100px; background: var(--amber-bg); color: var(--amber-ink); white-space: nowrap; }
+.inbox ul { list-style: none; }
+.enquiry { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; padding: 16px 14px; border-bottom: 1px solid var(--line); animation: arrive 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.enquiry:nth-child(1) { animation-delay: 0.25s; }
+.enquiry:nth-child(2) { animation-delay: 0.65s; }
+.enquiry:nth-child(3) { animation-delay: 1.05s; }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+.time { grid-row: span 3; font: 600 1rem var(--display); color: var(--soft); font-variant-numeric: tabular-nums; }
+.meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px; font-size: 0.875rem; color: var(--soft); }
+.state { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--amber-ink); }
+.state::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+.msg { font-weight: 600; line-height: 1.4; }
+.reply { display: none; grid-column: 2; margin-top: 8px; padding: 11px 14px; background: #ddf8ea; border-radius: 16px 4px 16px 4px; font-size: 0.9375rem; line-height: 1.45; animation: arrive 0.4s ease both; }
+.inbox.answered .reply { display: block; }
+.inbox.answered .state { color: #12603f; }
+.inbox.answered .state::before { background: #2fbf83; }
+.inbox.answered .count { background: #d5f5e5; color: #12603f; }
+.inbox-foot { padding: 14px 8px 6px; }
+.inbox-foot .btn { width: 100%; background: var(--pine); color: var(--white); }
+.inbox-foot .btn:hover { background: var(--pine-deep); }
+.note { font-size: 0.8125rem; color: var(--soft); text-align: center; margin-top: 10px; }
 
-/* Deep 3D Pop Effects */
-.tilt-card { transform-style: preserve-3d; }
-.pop-out { transform: translateZ(60px); transform-style: preserve-3d; }
-.pop-out-extreme { transform: translateZ(120px); transform-style: preserve-3d; }
+/* Secciones */
+.section { padding: clamp(72px, 10vw, 136px) 0; }
+.problem-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 6vw, 88px); align-items: end; }
+.lead { font-size: 1.1875rem; color: var(--soft); max-width: 58ch; }
+.problem .lead { border-top: 3px solid var(--amber); padding-top: 24px; }
 
-/* Hero Section */
-.hero { min-height: 100vh; display: flex; align-items: center; padding: 180px 0 100px; }
-.hero-content { max-width: 900px; margin: 0 auto; text-align: center; }
-.hero-eyebrow { font-family: var(--font-heading); display: inline-block; padding: 10px 20px; background: var(--white); color: var(--brand-green); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; border-radius: 100px; margin-bottom: 30px; }
-.hero h1 { font-family: var(--font-heading); font-size: clamp(3.5rem, 6.5vw, 6.5rem); line-height: 1.05; font-weight: 700; color: var(--text-main); margin-bottom: 30px; letter-spacing: -2px; }
-.hero h1 em { font-style: normal; color: var(--brand-green); }
-.hero p { font-size: 1.35rem; color: var(--text-muted); line-height: 1.6; max-width: 650px; margin: 0 auto 50px; }
-.hero-actions { display: flex; justify-content: center; gap: 20px; }
+.services { background: var(--mist); }
+.section-head { max-width: 720px; margin-bottom: clamp(48px, 7vw, 88px); }
+.section-head .lead { margin-top: 20px; }
+.system { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+.system + .system { margin-top: clamp(72px, 9vw, 120px); }
+.system-text p { margin-top: 18px; color: var(--soft); max-width: 46ch; }
+.system.flip .system-text { order: 2; }
 
-/* Section Base */
-.section { padding: 150px 0; }
-.section-header { text-align: center; margin-bottom: 100px; max-width: 800px; margin-inline: auto; }
-.section-eyebrow { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: var(--brand-green); margin-bottom: 20px; }
-.section-title { font-family: var(--font-heading); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.05; margin-bottom: 25px; font-weight: 700; color: var(--text-main); letter-spacing: -1px; }
-.section-title em { font-style: normal; color: var(--brand-green); }
-.section-subtitle { font-size: 1.25rem; color: var(--text-muted); line-height: 1.6; }
+.demo { border-radius: 36px 8px 36px 8px; padding: clamp(16px, 3vw, 28px); }
+.demo-call { background: var(--pine-deep); color: var(--white); }
+.demo-chat { background: var(--white); }
+.demo-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid rgba(128,150,140,0.3); font-weight: 700; }
+.demo-head span { font-weight: 500; font-size: 0.875rem; opacity: 0.7; }
+.thread { display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 86%; padding: 12px 16px; font-size: 0.9375rem; line-height: 1.45; border-radius: 18px 4px 18px 4px; }
+.in { align-self: flex-start; }
+.out { align-self: flex-end; border-radius: 4px 18px 4px 18px; }
+.demo-call .in { background: rgba(255,255,255,0.11); }
+.demo-call .out { background: var(--mint); color: var(--pine-deep); }
+.demo-chat .in { background: var(--mist); }
+.demo-chat .out { background: #d9f7c9; }
+.demo .note { color: inherit; opacity: 0.75; margin-top: 20px; }
 
-/* Bento Layout */
-.bento-grid { display: flex; flex-direction: column; gap: 40px; max-width: 1100px; margin: 0 auto; perspective: 1500px; }
-.bento-row { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 60px; }
-.bento-text-side { padding: 20px; }
-.bento-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--white), var(--brand-bg)); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-.bento-icon svg { width: 40px; height: 40px; color: var(--brand-green); }
-.bento-text-side h3 { font-family: var(--font-heading); font-size: 2.5rem; margin-bottom: 20px; font-weight: 600; line-height: 1.1; letter-spacing: -1px; }
-.bento-text-side p { font-size: 1.15rem; color: var(--text-muted); line-height: 1.6; }
+/* Proceso */
+.steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; padding-top: 84px; }
+.steps li::before { content: counter(step); position: absolute; top: 0; left: 0; z-index: 1; width: 52px; height: 52px; display: grid; place-items: center; background: var(--pine); color: var(--white); border-radius: 18px 4px 18px 4px; font: 700 1.375rem var(--display); }
+.steps li:not(:last-child)::after { content: ''; position: absolute; top: 25px; left: 52px; width: calc(100% - 12px); height: 2px; background: var(--line); }
+.steps p { margin-top: 12px; color: var(--soft); }
 
-/* Ultra 3D Voice AI Live Mockup */
-.voice-mock-container {
-  border-radius: 24px; height: 380px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  position: relative; overflow: hidden; padding: 20px;
-}
-.v-dark-glass {
-  background: rgba(15, 20, 25, 0.95); width: 100%; height: 100%; border-radius: 20px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2), inset 0 1px 2px rgba(255,255,255,0.1);
-  display: flex; flex-direction: column; padding: 20px; position: relative; overflow: hidden;
-}
-.v-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px; margin-bottom: 15px; }
-.v-status { color: #fff; font-size: 0.8rem; font-weight: 600; display: flex; align-items: center; gap: 8px; letter-spacing: 1px; text-transform: uppercase; }
-.pulse-dot { width: 8px; height: 8px; background: var(--brand-light); border-radius: 50%; box-shadow: 0 0 10px var(--brand-light); animation: pulse-dot 2s infinite; }
-.v-time { color: rgba(255,255,255,0.5); font-size: 0.85rem; font-family: monospace; }
-@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.2); } }
+/* Cierre */
+.cta { background: var(--pine); color: var(--white); text-align: center; padding: clamp(80px, 11vw, 152px) 0; }
+.cta h2 { font-size: clamp(2.125rem, 0.9rem + 4.8vw, 4.75rem); max-width: 16ch; margin-inline: auto; letter-spacing: -0.035em; }
+.cta p { color: #cfe0d8; font-size: 1.1875rem; max-width: 56ch; margin: 28px auto 40px; }
+.cta .actions { justify-content: center; }
+.cta p.small { font-size: 0.9375rem; margin: 24px auto 0; }
 
-.v-center-orb { display: flex; justify-content: center; margin-bottom: 15px; }
-.v-waves { display: flex; gap: 4px; align-items: center; height: 30px; }
-.v-bar { width: 4px; background: var(--brand-light); border-radius: 4px; animation: eq 1s infinite ease-in-out alternate; }
-.v-bar:nth-child(1) { height: 10px; animation-delay: 0.1s; }
-.v-bar:nth-child(2) { height: 25px; animation-delay: 0.3s; }
-.v-bar:nth-child(3) { height: 35px; animation-delay: 0.5s; }
-.v-bar:nth-child(4) { height: 15px; animation-delay: 0.2s; }
-.v-bar:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+footer { background: var(--pine-deep); color: #cfe0d8; padding: 44px 0; }
+.foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+.foot .logo { font-size: 1.375rem; color: var(--white); }
+.foot .mark { height: 26px; width: 9px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.foot-links a:hover { color: var(--white); text-decoration: underline; }
 
-.v-transcript { 
-  flex-grow: 1; display: flex; flex-direction: column; gap: 10px; 
-  mask-image: linear-gradient(transparent, black 15%, black 80%, transparent);
-  -webkit-mask-image: -webkit-linear-gradient(transparent, black 15%, black 80%, transparent);
-  animation: transcript-scroll 18s infinite;
-}
-.v-msg { padding: 10px 14px; border-radius: 12px; font-size: 0.85rem; line-height: 1.4; max-width: 85%; opacity: 0; animation: fade-in-out 18s infinite; }
-.v-msg.ai { background: rgba(255,255,255,0.1); color: #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
-.v-msg.user { background: var(--brand-green); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-
-.v-m1 { animation-delay: 0s; } .v-m2 { animation-delay: 3s; } .v-m3 { animation-delay: 6s; } .v-m4 { animation-delay: 9s; } .v-m5 { animation-delay: 12s; }
-@keyframes fade-in-out {
-  0%, 2% { opacity: 0; transform: translateY(10px); }
-  5%, 90% { opacity: 1; transform: translateY(0); }
-  95%, 100% { opacity: 0; transform: translateY(-10px); }
-}
-@keyframes transcript-scroll {
-  0%, 15% { transform: translateY(30px); }
-  25%, 35% { transform: translateY(0px); }
-  45%, 55% { transform: translateY(-30px); }
-  65%, 75% { transform: translateY(-70px); }
-  85%, 100% { transform: translateY(-120px); }
+@media (max-width: 900px) {
+  .hero-grid, .problem-grid, .system { grid-template-columns: minmax(0, 1fr); }
+  .system.flip .system-text { order: 0; }
+  .hero p.sub { max-width: 40ch; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .steps li { padding: 0 0 0 72px; }
+  .steps li:not(:last-child)::after { top: 52px; left: 25px; width: 2px; height: calc(100% - 12px); }
+  nav .text-link { display: none; }
 }
 
-/* Ultra 3D Isometric WhatsApp Stack Mockup */
-.wa-mock-container { height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transform-style: preserve-3d; perspective: 1200px; margin-top: 0; }
-.wa-iso-grid {
-  position: relative; width: 100%; height: 100%;
-  transform: rotateX(45deg) rotateZ(-30deg) scale(0.9);
-  transform-style: preserve-3d;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-}
-.wa-bubble { 
-  position: absolute; box-sizing: border-box; word-wrap: break-word;
-  padding: 12px 16px; border-radius: 16px; font-size: 0.85rem; font-weight: 500; line-height: 1.4;
-  box-shadow: -10px 15px 30px rgba(0,0,0,0.1), inset 1px 1px 0 rgba(255,255,255,1); 
-  width: 240px;
-  transform-style: preserve-3d;
-  opacity: 0; animation: iso-appear 20s infinite;
-}
-.wa-bubble::before {
-  content: ''; position: absolute; inset: 0; border-radius: inherit; background: inherit;
-  transform: translateZ(-6px); filter: brightness(0.9); z-index: -1;
-  box-shadow: -10px 10px 15px rgba(0,0,0,0.08);
-}
-.wa-left { background: #fff; color: var(--text-main); border: 1px solid rgba(0,0,0,0.03); border-bottom-left-radius: 4px; }
-.wa-right { background: var(--wa-bg); color: var(--text-main); border: 1px solid rgba(0,0,0,0.02); border-bottom-right-radius: 4px; }
-.wa-time { display: block; font-size: 0.65rem; color: rgba(0,0,0,0.4); margin-top: 4px; text-align: right; font-weight: 600; }
-
-.wa-b1 { --z: 0px; --y: 60px; --tx: -20px; z-index: 1; animation-delay: 0s; }
-.wa-b2 { --z: 30px; --y: 30px; --tx: -10px; z-index: 2; animation-delay: 3s; }
-.wa-b3 { --z: 60px; --y: 0px; --tx: 0px; z-index: 3; animation-delay: 6s; }
-.wa-b4 { --z: 90px; --y: -30px; --tx: 10px; z-index: 4; animation-delay: 9s; }
-.wa-b5 { --z: 120px; --y: -60px; --tx: 20px; z-index: 5; animation-delay: 12s; }
-
-@keyframes iso-appear {
-  0%, 2% { opacity: 0; transform: translateZ(calc(var(--z) - 20px)) translateY(calc(var(--y) + 20px)) translateX(var(--tx)); }
-  5%, 90% { opacity: 1; transform: translateZ(var(--z)) translateY(var(--y)) translateX(var(--tx)); }
-  95%, 100% { opacity: 0; transform: translateZ(calc(var(--z) + 20px)) translateY(calc(var(--y) - 20px)) translateX(var(--tx)); }
-}
-
-/* Steps Cards */
-.stack-container { display: flex; flex-direction: column; align-items: center; gap: 40px; perspective: 1500px; }
-.step-card { width: 100%; max-width: 800px; padding: 50px; display: flex; gap: 40px; align-items: center; }
-.step-number { width: 80px; height: 80px; flex-shrink: 0; background: linear-gradient(135deg, var(--white), var(--brand-bg)); color: var(--brand-green); font-family: var(--font-heading); font-size: 2.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; border-radius: 24px; }
-.step-content h4 { font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 15px; font-weight: 600; letter-spacing: -0.5px; }
-.step-content p { color: var(--text-muted); line-height: 1.6; font-size: 1.15rem; }
-
-/* Final CTA */
-.cta-section { padding: 150px 0; margin-bottom: 60px; perspective: 1500px; }
-.cta-box { background: var(--text-main); border-radius: 40px; padding: 100px 40px; text-align: center; color: var(--white); position: relative; overflow: hidden; box-shadow: 0 60px 120px rgba(0,0,0,0.2); }
-.cta-box::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, rgba(255,255,255,0.1), transparent 60%); pointer-events: none; }
-.cta-box h2 { font-family: var(--font-heading); font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 25px; position: relative; z-index: 1; font-weight: 700; letter-spacing: -2px; }
-.cta-box p { font-size: 1.35rem; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 50px; position: relative; z-index: 1; }
-.btn-white { background: var(--white); color: var(--text-main); padding: 22px 50px; border-radius: 100px; font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem; transition: all 0.3s; display: inline-block; }
-.btn-white:hover { transform: translateY(-5px); box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
-
-/* Footer */
-footer { padding: 80px 0; border-top: 1px solid rgba(0,0,0,0.05); background: var(--bg-color); position: relative; z-index: 10; }
-.footer-inner { display: flex; justify-content: space-between; align-items: center; }
-.footer-links { display: flex; gap: 30px; font-size: 1rem; color: var(--text-muted); font-weight: 500; }
-
-/* Responsive */
-@media (max-width: 1000px) {
-  .bento-row { grid-template-columns: 1fr; padding: 40px; text-align: center; }
-  .bento-row:nth-child(even) .bento-text-side { order: -1; }
-  .step-card { flex-direction: column; text-align: center; gap: 20px; }
-  .nav-links { display: none; }
-  .hero-actions { flex-direction: column; }
-  .btn { width: 100%; }
-}
-
-/* Titulares en móvil */
 @media (max-width: 480px) {
-  .hero h1 { font-size: clamp(2.25rem, 12vw, 3.5rem); letter-spacing: -1px; }
-  .section-title, .cta-box h2 { font-size: clamp(2.1rem, 10.5vw, 3rem); }
-  .bento-text-side { padding: 20px 0; }
-  .bento-text-side h3 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
+  .hero h1 { font-size: clamp(2.25rem, 12vw, 3.25rem); }
+  .actions .btn { width: 100%; }
+  .enquiry { grid-template-columns: minmax(0, 1fr); padding-inline: 10px; }
+  .time { grid-row: auto; font-size: 0.875rem; }
+  .reply { grid-column: auto; }
 }
 
-/* Flawless Scroll Reveal */
-.reveal { opacity: 0; transform: translateY(60px); transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
 </style>
 </head>
 <body>
 
-<div class="bg-mesh"></div>
-<div class="bg-3d-shapes">
-  <div class="shape shape-1"></div>
-  <div class="shape shape-2"></div>
-  <div class="shape shape-3"></div>
-</div>
-
-<nav id="nav">
-  <div class="container nav-inner">
-    <a href="#" class="logo"><span class="mark"></span> seltr</a>
-    <div class="nav-links">
-      <a href="#problem">Problema</a>
-      <a href="#services">Servicios</a>
-      <a href="#how">Cómo funciona</a>
-      <a href="mailto:mario@seltr.es" class="btn-nav">Escríbenos</a>
-    </div>
+<header>
+  <div class="wrap bar">
+    <a href="#" class="logo"><span class="mark"></span>seltr</a>
+    <nav aria-label="Principal">
+      <a class="text-link" href="#problem">Problema</a>
+      <a class="text-link" href="#services">Servicios</a>
+      <a class="text-link" href="#how">Cómo funciona</a>
+      <a class="btn btn-light btn-small" href="mailto:mario@seltr.es">Escríbenos</a>
+    </nav>
   </div>
-</nav>
+</header>
 
+<main>
 <section class="hero">
-  <div class="container">
-    <div class="hero-content reveal">
-      <div class="hero-eyebrow">Para Clínicas que Quieren Crecer</div>
-      <h1>¿Qué consultas de ayer <em>siguen sin respuesta?</em></h1>
-      <p>Ayudamos a clínicas a no perder a quien pregunta y no reserva.</p>
-      <div class="hero-actions">
-        <a href="mailto:mario@seltr.es" class="btn btn-primary">Escríbenos</a>
-        <a href="#services" class="btn btn-secondary">Ver Sistema</a>
+  <div class="wrap hero-grid">
+    <div>
+      <h1>¿Qué consultas de ayer siguen sin respuesta?</h1>
+      <p class="sub">Ayudamos a clínicas a no perder a quien pregunta y no reserva.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="mailto:mario@seltr.es">Escríbenos</a>
+        <a class="btn btn-ghost" href="#services">Ver sistema</a>
+      </div>
+    </div>
+
+    <div class="inbox" id="inbox">
+      <div class="inbox-head">
+        <strong>Ayer</strong>
+        <span class="count" id="count" aria-live="polite">3 sin respuesta</span>
+      </div>
+      <ul>
+        <li class="enquiry">
+          <span class="time">19:48</span>
+          <div class="meta">WhatsApp <span class="state">Sin respuesta</span></div>
+          <p class="msg">Hola, ¿cuánto cuesta un blanqueamiento?</p>
+          <p class="reply">¡Hola! Depende de una valoración previa. ¿Te va bien pasar esta semana?</p>
+        </li>
+        <li class="enquiry">
+          <span class="time">21:07</span>
+          <div class="meta">Llamada perdida <span class="state">Sin respuesta</span></div>
+          <p class="msg">Llamada fuera del horario de la clínica</p>
+          <p class="reply">Hola, hemos visto tu llamada. ¿En qué podemos ayudarte?</p>
+        </li>
+        <li class="enquiry">
+          <span class="time">22:31</span>
+          <div class="meta">WhatsApp <span class="state">Sin respuesta</span></div>
+          <p class="msg">¿Tenéis hueco el jueves por la tarde?</p>
+          <p class="reply">El jueves puede ser a las 16:00 o a las 17:30. ¿Cuál prefieres?</p>
+        </li>
+      </ul>
+      <div class="inbox-foot">
+        <button class="btn" type="button" id="toggle" aria-pressed="false">Ver cómo se responderían</button>
+        <p class="note">Ejemplo ficticio. No son mensajes de pacientes reales.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="problem">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-eyebrow">El Verdadero Problema</div>
-      <h2 class="section-title">Tu clínica no necesita más publicidad.<br>Necesita <em>convertir.</em></h2>
-      <p class="section-subtitle">Gastar miles de euros en marketing para atraer nuevos pacientes mientras dejas escapar a los que ya te conocen (o que preguntan y no reservan) es tirar dinero a la basura. Es como tener un cubo lleno de agujeros.</p>
-    </div>
+<section class="section problem" id="problem">
+  <div class="wrap problem-grid">
+    <h2>Tu clínica no necesita más publicidad. Necesita convertir.</h2>
+    <p class="lead">Gastar miles de euros en marketing para atraer nuevos pacientes mientras dejas escapar a los que ya te conocen (o que preguntan y no reservan) es tirar dinero a la basura. Es como tener un cubo lleno de agujeros.</p>
   </div>
 </section>
 
-<section class="section" id="services">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-eyebrow">La Solución</div>
-      <h2 class="section-title">Tres sistemas automáticos.<br><em>Un calendario lleno.</em></h2>
-      <p class="section-subtitle">Implementamos tecnología IA que es invisible para tu equipo pero omnipresente para tus pacientes.</p>
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Dos sistemas automáticos. Un calendario lleno.</h2>
+      <p class="lead">Implementamos tecnología IA que es invisible para tu equipo pero omnipresente para tus pacientes.</p>
     </div>
-    
-    <div class="bento-grid">
-      
-      <!-- Feature 1: Voice AI with Deep Tilt -->
-      <div class="glass-card bento-row reveal tilt-card" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.3" data-tilt-perspective="1500">
-        <div class="bento-text-side pop-out">
-          <div class="bento-icon pop-out-extreme">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-24a9 9 0 110 18 9 9 0 010-18z"></path></svg>
-          </div>
-          <h3 class="pop-out">Recepcionista de IA 24/7</h3>
-          <p class="pop-out">Duerme tranquilo mientras nuestra IA ultra realista responde llamadas al instante, califica prospectos y reserva citas directamente en tu calendario.</p>
-        </div>
-        
-        <div class="voice-mock-container pop-out-extreme">
-          <div class="v-dark-glass">
-            <div class="v-header">
-              <div class="v-status"><span class="pulse-dot"></span> Llamada En Vivo</div>
-              <div class="v-time">01:24</div>
-            </div>
-            <div class="v-center-orb">
-              <div class="v-waves">
-                <div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div><div class="v-bar"></div>
-              </div>
-            </div>
-            <div class="v-transcript">
-              <div class="v-msg ai v-m1">¡Hola! Gracias por llamar a la Clínica Dra. García. ¿Cómo puedo ayudarte?</div>
-              <div class="v-msg user v-m2">Hola, me gustaría reservar una sesión de blanqueamiento.</div>
-              <div class="v-msg ai v-m3">¡Perfecto! ¿Prefieres por la mañana o por la tarde?</div>
-              <div class="v-msg user v-m4">Por la mañana, alrededor de las 10 AM si es posible.</div>
-              <div class="v-msg ai v-m5">Excelente. Te he reservado para el jueves a las 10 AM. ¡Nos vemos!</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Feature 2: WhatsApp Isometric 3D -->
-      <div class="glass-card bento-row reveal tilt-card" data-tilt data-tilt-max="10" data-tilt-glare data-tilt-max-glare="0.3" data-tilt-perspective="1500">
-        <div class="wa-mock-container pop-out">
-          <div class="wa-iso-grid">
-            <div class="wa-bubble wa-right wa-b1">
-              ¡Hola María! Hace 6 meses que no vienes para tu limpieza. Tenemos varios horarios disponibles esta semana. ¿Te gustaría reservar?
-              <span class="wa-time">10:45 AM</span>
-            </div>
-            <div class="wa-bubble wa-left wa-b2">
-              ¡Claro! ¿Tienes algo el jueves por la tarde?
-              <span class="wa-time">11:02 AM</span>
-            </div>
-            <div class="wa-bubble wa-right wa-b3">
-              Déjame revisar... Sí, tengo disponibilidad a las 4:00 PM y a las 5:30 PM. ¿Alguno te viene bien?
-              <span class="wa-time">11:03 AM</span>
-            </div>
-            <div class="wa-bubble wa-left wa-b4">
-              Las 4 PM perfecto, ¡gracias!
-              <span class="wa-time">11:05 AM</span>
-            </div>
-            <div class="wa-bubble wa-right wa-b5">
-              Genial, te reservé para el jueves a las 4:00 PM. Te enviaré un recordatorio un día antes.
-              <span class="wa-time">11:05 AM</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="bento-text-side pop-out">
-          <div class="bento-icon pop-out-extreme">
-            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.865 9.865 0 01-4.8-1.2l-5.4 1.8 1.8-5.4A9 9 0 003 12c0-4.97 4.03-9 9-9s9 4.03 9 9z"></path></svg>
-          </div>
-          <h3 class="pop-out">Reactivación por WhatsApp</h3>
-          <p class="pop-out">Nos conectamos a tu base de datos y contactamos respetuosamente a pacientes inactivos por WhatsApp. Nuestra IA participa en conversaciones naturales, maneja objeciones y llena tus espacios vacíos.</p>
-        </div>
-      </div>
 
-    </div>
+    <article class="system">
+      <div class="system-text">
+        <h3>Recepcionista de IA 24/7</h3>
+        <p>Duerme tranquilo mientras nuestra IA ultra realista responde llamadas al instante, califica prospectos y reserva citas directamente en tu calendario.</p>
+      </div>
+      <div class="demo demo-call">
+        <div class="demo-head">Llamada entrante <span>Conversación de ejemplo</span></div>
+        <div class="thread">
+          <p class="bubble in">¡Hola! Gracias por llamar a la Clínica Dra. García. ¿Cómo puedo ayudarte?</p>
+          <p class="bubble out">Hola, me gustaría reservar una sesión de blanqueamiento.</p>
+          <p class="bubble in">¡Perfecto! ¿Prefieres por la mañana o por la tarde?</p>
+          <p class="bubble out">Por la mañana, alrededor de las 10 AM si es posible.</p>
+          <p class="bubble in">Excelente. Te he reservado para el jueves a las 10 AM. ¡Nos vemos!</p>
+        </div>
+        <p class="note">Clínica y conversación ficticias.</p>
+      </div>
+    </article>
+
+    <article class="system flip">
+      <div class="system-text">
+        <h3>Reactivación por WhatsApp</h3>
+        <p>Nos conectamos a tu base de datos y contactamos respetuosamente a pacientes inactivos por WhatsApp. Nuestra IA participa en conversaciones naturales, maneja objeciones y llena tus espacios vacíos.</p>
+      </div>
+      <div class="demo demo-chat">
+        <div class="demo-head">WhatsApp <span>Conversación de ejemplo</span></div>
+        <div class="thread">
+          <p class="bubble out">¡Hola María! Hace 6 meses que no vienes para tu limpieza. Tenemos varios horarios disponibles esta semana. ¿Te gustaría reservar?</p>
+          <p class="bubble in">¡Claro! ¿Tienes algo el jueves por la tarde?</p>
+          <p class="bubble out">Déjame revisar... Sí, tengo disponibilidad a las 4:00 PM y a las 5:30 PM. ¿Alguno te viene bien?</p>
+          <p class="bubble in">Las 4 PM perfecto, ¡gracias!</p>
+          <p class="bubble out">Genial, te reservé para el jueves a las 4:00 PM. Te enviaré un recordatorio un día antes.</p>
+        </div>
+        <p class="note">Paciente y conversación ficticios.</p>
+      </div>
+    </article>
   </div>
 </section>
 
 <section class="section" id="how">
-  <div class="container">
-    <div class="section-header reveal">
-      <div class="section-eyebrow">El Proceso</div>
-      <h2 class="section-title">Listo en una semana.</h2>
-      <p class="section-subtitle">Sin habilidades técnicas requeridas. Sin interrumpir el flujo de trabajo de tu clínica. Nosotros manejamos todo el despliegue.</p>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Listo en una semana.</h2>
+      <p class="lead">Sin habilidades técnicas requeridas. Sin interrumpir el flujo de trabajo de tu clínica. Nosotros manejamos todo el despliegue.</p>
     </div>
-    
-    <div class="stack-container">
-      <div class="step-card glass-card reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
-        <div class="step-number pop-out">1</div>
-        <div class="step-content pop-out">
-          <h4>Auditoría Estratégica</h4>
-          <p>Tenemos una llamada para entender profundamente tus servicios, precios y voz de marca. Conectamos de forma segura nuestro sistema a tu calendario y CRM.</p>
-        </div>
-      </div>
-      <div class="step-card glass-card reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
-        <div class="step-number pop-out">2</div>
-        <div class="step-content pop-out">
-          <h4>Entrenamiento de IA Personalizado</h4>
-          <p>Construimos tu asistente virtual privado, configuramos parámetros de reactivación y escribimos secuencias de seguimiento altamente convertidoras basadas en los datos de tu clínica.</p>
-        </div>
-      </div>
-      <div class="step-card glass-card reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.2">
-        <div class="step-number pop-out">3</div>
-        <div class="step-content pop-out">
-          <h4>Prueba Silenciosa (7 Días)</h4>
-          <p>Revisarás cómo responde la IA antes de que interactúe con pacientes reales. La perfeccionamos y ajustamos el tono hasta que suene exactamente como tu mejor recepcionista.</p>
-        </div>
-      </div>
-    </div>
+    <ol class="steps">
+      <li>
+        <h4>Auditoría estratégica</h4>
+        <p>Tenemos una llamada para entender profundamente tus servicios, precios y voz de marca. Conectamos de forma segura nuestro sistema a tu calendario y CRM.</p>
+      </li>
+      <li>
+        <h4>Entrenamiento de IA personalizado</h4>
+        <p>Construimos tu asistente virtual privado, configuramos parámetros de reactivación y escribimos secuencias de seguimiento altamente convertidoras basadas en los datos de tu clínica.</p>
+      </li>
+      <li>
+        <h4>Prueba silenciosa (7 días)</h4>
+        <p>Revisarás cómo responde la IA antes de que interactúe con pacientes reales. La perfeccionamos y ajustamos el tono hasta que suene exactamente como tu mejor recepcionista.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<section class="cta-section">
-  <div class="container">
-    <div class="cta-box reveal tilt-card" data-tilt data-tilt-max="5" data-tilt-glare data-tilt-max-glare="0.3">
-      <div class="pop-out">
-        <h2>¿Cuántas citas están escondidas<br>en tu base de datos?</h2>
-        <p>Vamos a reactivar tu clínica y llenar tu calendario. Reserva una auditoría gratuita y te mostraremos exactamente cuántos ingresos te estás perdiendo.</p>
-        <a href="mailto:mario@seltr.es" class="btn-white">Escríbenos</a>
-        <p style="font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 24px; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 700;">Sin compromiso · Análisis gratuito</p>
-      </div>
+<section class="cta">
+  <div class="wrap">
+    <h2>¿Cuántas citas están escondidas en tu base de datos?</h2>
+    <p>Vamos a reactivar tu clínica y llenar tu calendario. Escríbenos para una auditoría gratuita y te mostraremos exactamente cuántos ingresos te estás perdiendo.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="mailto:mario@seltr.es">Escríbenos</a>
+      <button class="btn btn-ghost" type="button" id="copy" hidden>Copiar correo</button>
     </div>
+    <p class="small">mario@seltr.es. Sin compromiso y con análisis gratuito.</p>
   </div>
 </section>
+</main>
 
 <footer>
-  <div class="container footer-inner">
-    <div class="logo" style="font-size: 1.6rem;"><span class="mark" style="height: 32px; width: 10px; border-radius: 12px 2px 12px 2px;"></span> seltr</div>
-    <div class="footer-links">
+  <div class="wrap foot">
+    <a href="#" class="logo"><span class="mark"></span>seltr</a>
+    <div class="foot-links">
       <a href="mailto:mario@seltr.es">mario@seltr.es</a>
-      <a href="https://linkedin.com/in/mescu" target="_blank">LinkedIn</a>
+      <a href="https://linkedin.com/in/mescu" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </div>
 </footer>
 
 <script>
-// Nav Blur Background on Scroll
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) nav.classList.add('scrolled');
-  else nav.classList.remove('scrolled');
+// Bandeja de ejemplo: mostrar u ocultar las respuestas
+const inbox = document.getElementById('inbox');
+const toggle = document.getElementById('toggle');
+toggle.addEventListener('click', () => {
+  const answered = inbox.classList.toggle('answered');
+  toggle.setAttribute('aria-pressed', answered);
+  toggle.textContent = answered ? 'Volver a ayer' : 'Ver cómo se responderían';
+  document.getElementById('count').textContent = answered ? '3 respondidas' : '3 sin respuesta';
+  inbox.querySelectorAll('.state').forEach(s => s.textContent = answered ? 'Respondida' : 'Sin respuesta');
 });
 
-// Robust Intersection Observer for Animations
-document.addEventListener("DOMContentLoaded", () => {
-  setTimeout(() => {
-    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
-  }, 100);
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { root: null, rootMargin: '0px 0px -50px 0px', threshold: 0.1 });
-
-  document.querySelectorAll('.reveal:not(.hero .reveal)').forEach(el => {
-    revealObserver.observe(el);
+// Copiar el correo, para quien no tenga un programa de correo configurado
+const copy = document.getElementById('copy');
+if (navigator.clipboard) {
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('mario@seltr.es');
+      copy.textContent = 'Correo copiado';
+    } catch {
+      copy.textContent = 'mario@seltr.es';
+    }
   });
-});
+}
 </script>
 </body>
 </html>
